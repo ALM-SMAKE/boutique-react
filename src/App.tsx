@@ -5,6 +5,7 @@ import { Panier } from "./components/Panier";
 import { catalogue } from "./catalogue.ts";
 import type { Produit, LignePanier } from "./types.ts";
 import {ajouterAuPanier,retirerDuPanier,nombreArticles} from "./panier.ts";
+import { BarreFiltres } from "./components/BarreFiltres";
 
 function App() {
     const [recherche, setRecherche] = useState<string>("");
@@ -40,25 +41,12 @@ function App() {
 
             <main className="page">
                <section>
-                    <div className="filtres">
-                        <input
-                            type="search"
-                            placeholder="Rechercher un produit"
-                            value={recherche}
-                            onChange={(evenement) => setRecherche(evenement.target.value)}
-                        />
-
-                        <select
-                            value={categorie}
-                            onChange={(evenement) => setCategorie(evenement.target.value)}
-                        >
-                            <option value="toutes">Toutes les catégories</option>
-                            <option value="vetements">Vêtements</option>
-                            <option value="chaussures">Chaussures</option>
-                            <option value="accessoires">Accessoires</option>
-                            <option value="maison">Maison</option>
-                        </select>
-                    </div>
+                   <BarreFiltres
+                    recherche={recherche}
+                    categorie={categorie}
+                    onRechercheChange={setRecherche}
+                    onCategorieChange={setCategorie}
+                    />
 
                     <Catalogue produits={produitsAffiches} onAjouter={ajouter}/>
                 </section>
